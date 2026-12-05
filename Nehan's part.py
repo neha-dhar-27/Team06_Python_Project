@@ -78,7 +78,7 @@ def saving_of_results(filename, year, pop_size, rates, pred_lin, pred_poly, r2_l
     with open(filename, 'w') as file:
         file.write("Year,Population (thousands),Growth Rate (%),Linear Prediction,Polynomial Prediction\n")
         for i in range(len(year)):
-            if rates[i] is None:
+            if rates[i] is []:
                 text_rate=""
             else:
                 text_rate=f"{rates[i]:.4f}"

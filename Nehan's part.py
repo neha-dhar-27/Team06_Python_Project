@@ -8,7 +8,7 @@ polynomial_degree=2
 start_year=1950
 def calculate_growth_rate(pop_size):
     #Gives the yearly growth rate in %, the very first year does not have a rate
-    rates=[None]
+    rates=[]
     for i in range(1, len(pop_size)):
         rate=(pop_size[i]-pop_size[i-1])/pop_size[i-1]*100
         rates.append(rate)

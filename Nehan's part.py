@@ -8,7 +8,7 @@ polynomial_degree=2
 start_year=1950
 def calculate_growth_rate(pop_size):
     #Gives the yearly growth rate in %, the very first year does not have a rate
-    rates=[]
+    rates=[""]
     for i in range(1, len(pop_size)):
         rate=(pop_size[i]-pop_size[i-1])/pop_size[i-1]*100
         rates.append(rate)
@@ -78,7 +78,7 @@ def saving_of_results(filename, year, pop_size, rates, pred_lin, pred_poly, r2_l
     with open(filename, 'w') as file:
         file.write("Year,Population (thousands),Growth Rate (%),Linear Prediction,Polynomial Prediction\n")
         for i in range(len(year)):
-            if rates[i] is []:
+            if rates[i]=="":
                 text_rate=""
             else:
                 text_rate=f"{rates[i]:.4f}"

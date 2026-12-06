@@ -45,7 +45,7 @@ def interpret_linear_regression(model, r2):
     print(f"The average population grew by {model.coef_[0]:.2f} thousands of people per year")
 
 def interpret_poly_regression(model, r2):
-    #Print the linear equation of the polynomial regression and its meaning
+    #Print the polynomial regression equation and its meaning
     b1=model.coef_[1]
     b2=model.coef_[2]
     print(f"Polynomial Regression of degree {polynomial_degree}")
@@ -66,9 +66,9 @@ def model_comparison(r2_lin, r2_poly):
     else:
         print("The linear model works as much as the polynomial so it is possible to use the linear model")
 def trends_description(year, pop_size, rates):
-    #describes the trend of the graph
+    #describes the trend in the population data
     print("Trends")
-    print(f"Population increased from {pop_size[0]:.0f} thousands starting from year{year[0]} to {pop_size[-1]:.0f} thousands({year[-1]}) by about {pop_size[-1]/pop_size[0]:.1f} times greater")
+    print(f"Population increased from {pop_size[0]:.0f} thousands starting from year {year[0]} to {pop_size[-1]:.0f} thousands({year[-1]}) by about {pop_size[-1]/pop_size[0]:.1f} times greater")
     acceptable_rates= rates[1:]
     peak=max(acceptable_rates)
     peak_year=year[acceptable_rates.index(peak)+1]
@@ -84,7 +84,7 @@ def saving_of_results(filename, year, pop_size, rates, pred_lin, pred_poly, r2_l
                 text_rate=f"{rates[i]:.4f}"
             file.write(f"{year[i]},{pop_size[i]:.3f},{text_rate},{pred_lin[i]:.3f},{pred_poly[i]:.3f}\n")
 
-        file.write("\nModel, R squared\n")
+        file.write("\nModel,R squared\n")
         file.write(f"Linear,{r2_lin:.4f}\n")
         file.write(f"Polynomial,{r2_poly:.4f}\n")
     print(f"Results saved to {filename}")

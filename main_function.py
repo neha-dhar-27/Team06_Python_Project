@@ -1,5 +1,9 @@
 def main():
-  year, pop_size = filter_pop_data(population_growth_data)
+  # Preprocess the data and split into variable lists
+  try:
+    year, pop_size = filter_pop_data(population_growth_data)
+  except FileNotFoundError:
+    print("File directory not found.")
   # Compute the population growth rate
   rates = calculate_growth_rate(pop_size)
   # Convert population size and years to x and y

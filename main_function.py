@@ -1,5 +1,5 @@
 def main():
-  # Preprocess the data and split into variable lists
+  # Preprocess the data and split into 2 variable lists
   try:
     year, pop_size = filter_pop_data(population_growth_data)
   except FileNotFoundError:
